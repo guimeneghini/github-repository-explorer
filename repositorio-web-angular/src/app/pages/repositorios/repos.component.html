@@ -1,0 +1,112 @@
+<section class="page-shell">
+  <header class="hero">
+    <p class="eyebrow">Desafio tecnico</p>
+    <h1>Explorador de repositorios GitHub</h1>
+    <p class="hero-copy">
+      Pesquise repositorios publicos, ordene por relevancia e mantenha seus favoritos em memoria.
+    </p>
+  </header>
+
+  <section class="search-panel">
+    <div class="input-group">
+      <label for="repositoryName">Nome do repositorio</label>
+      <input
+        id="repositoryName"
+        name="repositoryName"
+        type="text"
+        [(ngModel)]="termoBusca"
+        placeholder="Ex.: angular, dotnet, clean architecture"
+        (keyup.enter)="buscarRepos()"
+      />
+    </div>
+
+    <div class="mode-switch" aria-label="Modo de ordenacao">
+      <button
+        type="button"
+        class="mode-button"
+        [class.active]="modoOrdenacao === 'search'"
+        (click)="definirModoOrdenacao('search')"
+      >
+        Busca padrao
+      </button>
+      <button
+        type="button"
+        class="mode-button"
+        [class.active]="modoOrdenacao === 'relevant'"
+        (click)="definirModoOrdenacao('relevant')"
+      >
+        Ordenar por relevancia
+      </button>
+    </div>
+
+    <button type="button" class="search-button" (click)="buscarRepos()" [disabled]="carregandoBusca">
+      {{ carregandoBusca ? 'Buscando...' : 'Buscar repositorios' }}
+    </button>
+
+    <p *ngIf="mensagemErro" class="feedback error">{{ mensagemErro }}</p>
+  </section>
+
+  <section class="content-grid">
+    <article class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Resultados</p>
+          <h2>{{ tituloResultados }}</h2>
+        </div>
+        <span class="count">{{ repositorios.length }}</span>
+      </div>
+
+      <p *ngIf="!carregandoBusca && !repositorios.length" class="feedback">
+        Informe um termo e execute a busca para listar os repositorios.
+      </p>
+
+      <div class="repo-list">
+        <article class="repo-card" *ngFor="let repo of repositorios; trackBy: trackByRepositoryId">
+          <div class="repo-copy">
+            <div class="repo-title-row">
+              <h3>{{ repo.fullName }}</h3>
+            </div>
+            <p>{{ repo.description || 'Sem descricao informada.' }}</p>
+            <div class="repo-meta">
+              <span>Stars {{ repo.stars }}</span>
+              <span>Forks {{ repo.forks }}</span>
+              <span>Watchers {{ repo.watchers }}</span>
+            </div>
+          </div>
+
+          <div class="repo-actions">
+            <a [href]="repo.url" target="_blank" rel="noreferrer">Abrir no GitHub</a>
+            <button type="button" (click)="alternarFavorito(repo)" [class.favorite]="repo.isFavorite">
+              {{ repo.isFavorite ? 'Desfavoritar' : 'Favoritar' }}
+            </button>
+          </div>
+        </article>
+      </div>
+    </article>
+
+    <aside class="panel favorites-panel">
+      <div class="panel-header">
+        <div>
+          <p class="panel-kicker">Favoritos</p>
+          <h2>Repositorios salvos</h2>
+        </div>
+        <span class="count">{{ favoritos.length }}</span>
+      </div>
+
+      <p *ngIf="carregandoFavoritos" class="feedback">Carregando favoritos...</p>
+      <p *ngIf="!carregandoFavoritos && !favoritos.length" class="feedback">
+        Nenhum repositorio favoritado nesta execucao.
+      </p>
+
+      <div class="favorite-list">
+        <article class="favorite-item" *ngFor="let repo of favoritos; trackBy: trackByRepositoryId">
+          <div>
+            <h3>{{ repo.fullName }}</h3>
+            <p>{{ repo.description || 'Sem descricao informada.' }}</p>
+          </div>
+          <button type="button" (click)="alternarFavorito(repo)">Remover</button>
+        </article>
+      </div>
+    </aside>
+  </section>
+</section>

@@ -1,0 +1,21 @@
+# IDE
+.vs/
+.vscode/
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+
+# .NET
+**/bin/
+**/obj/
+
+# Logs / temp
+*.log
+*.tmp
+*.temp
+
+# OS
+.DS_Store
+Thumbs.db

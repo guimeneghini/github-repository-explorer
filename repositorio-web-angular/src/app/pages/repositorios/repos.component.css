@@ -1,0 +1,273 @@
+:host {
+  display: block;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 48px 24px 56px;
+  background:
+    radial-gradient(circle at top left, rgba(240, 164, 74, 0.22), transparent 35%),
+    radial-gradient(circle at top right, rgba(42, 111, 151, 0.22), transparent 30%),
+    linear-gradient(180deg, #f6f1e8 0%, #f3f6fb 100%);
+  color: #1f2933;
+}
+
+.hero,
+.search-panel,
+.content-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow,
+.panel-kicker {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: #9a3412;
+}
+
+.hero h1,
+.panel h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 0.98;
+  max-width: 700px;
+}
+
+.hero-copy {
+  max-width: 720px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4b5563;
+}
+
+.search-panel,
+.panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+}
+
+.search-panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.input-group {
+  display: grid;
+  gap: 8px;
+}
+
+.input-group label {
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #d6d3d1;
+  background: #fffdf9;
+  font-size: 1rem;
+}
+
+.mode-switch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mode-button,
+.search-button,
+.repo-actions button,
+.favorite-item button {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.mode-button {
+  padding: 10px 16px;
+  background: #e7ecf3;
+  color: #334155;
+}
+
+.mode-button.active {
+  background: #264653;
+  color: #f8fafc;
+}
+
+.search-button {
+  justify-self: start;
+  padding: 12px 20px;
+  background: #d97706;
+  color: #fff7ed;
+  font-weight: 700;
+  box-shadow: 0 14px 28px rgba(217, 119, 6, 0.25);
+}
+
+.search-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 24px;
+}
+
+.panel {
+  padding: 24px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.count,
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.repo-list,
+.favorite-list {
+  display: grid;
+  gap: 16px;
+}
+
+.repo-card,
+.favorite-item {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 1px solid rgba(234, 88, 12, 0.12);
+}
+
+.repo-card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.repo-title-row {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.repo-copy h3,
+.favorite-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.repo-copy p,
+.favorite-item p,
+.feedback {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.repo-meta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.repo-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.repo-actions a {
+  color: #9a3412;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.repo-actions button,
+.favorite-item button {
+  padding: 10px 14px;
+  background: #264653;
+  color: #f8fafc;
+}
+
+.repo-actions button.favorite,
+.favorite-item button {
+  background: #b91c1c;
+}
+
+.favorites-panel {
+  align-self: start;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.mode-button:hover,
+.search-button:hover,
+.repo-actions button:hover,
+.favorite-item button:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 960px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-panel {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding-inline: 16px;
+  }
+
+  .repo-card {
+    grid-template-columns: 1fr;
+  }
+
+  .repo-actions {
+    justify-items: start;
+  }
+}
